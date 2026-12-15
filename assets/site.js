@@ -168,8 +168,8 @@
     const I = CFG.ios || {};
     if (!I.app) { box.innerHTML = '<div class="notice"><p>نسخة الآيفون قيد التطوير.</p></div>'; return; }
     box.innerHTML = `<div class="notice">
-      <p><b>على الآيفون تشاهد عبر تطبيق ${I.appName}.</b> ثبّته، ثم اكتب الكود <span class="code">${I.code}</span>
-      واطلب بيانات اشتراكك من واتساب.</p>
+      <p><b>على الآيفون تشاهد عبر تطبيق ${I.appName}.</b> ثبّته واختر Xtream Codes، واكتب الرابط <span class="code" dir="ltr">https://${I.code}</span>
+      ثم اليوزر والباسوورد اللذين تطلبهما من واتساب.</p>
       <div class="dl-row">
         <a class="btn btn-gold" href="${I.app}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-apple"/></svg>تحميل ${I.appName}</a>
         <a class="btn btn-line" href="/guide.html#ios">الشرح خطوة بخطوة</a>
