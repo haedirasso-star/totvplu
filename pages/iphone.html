@@ -144,7 +144,12 @@
         btn.textContent = "تم الإرسال";
         try { gtag("event", "web_order", { plan: pp.value }); } catch (_) {}
       })
-      .catch(function (err) { show(err.message || "تعذّر الإرسال — حاول مرة أخرى أو راسلنا على واتساب", false); btn.disabled = false; btn.textContent = "إرسال الطلب"; });
+      .catch(function (err) {
+        show((err.message || "تعذّر الإرسال") + " — يمكنك إرسال الطلب على واتساب مع صورة التحويل.", false);
+        var wa = document.createElement("a"); wa.className = "btn btn-line"; wa.target = "_blank"; wa.rel = "noopener"; wa.style.marginTop = "10px";
+        wa.href = "{{whatsapp}}?text=" + encodeURIComponent("طلب اشتراك آيفون\nالباقة: " + pp.value + " (" + pp.dataset.price + " د.ع)\nطريقة الدفع: " + pm.dataset.label + "\nالاسم: " + name + "\nالرقم: " + phone + "\n(سأرسل صورة التحويل هنا)");
+        wa.textContent = "إرسال الطلب على واتساب"; msg.appendChild(document.createElement("br")); msg.appendChild(wa);
+        btn.disabled = false; btn.textContent = "إرسال الطلب"; });
   });
 })();
 </script>
